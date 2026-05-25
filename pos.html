@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinePlan - Pembagian Pos Bulanan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">FinePlan</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item active"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <button class="btn-secondary w-full" id="logoutSidebarBtn" style="background-color: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.2); color: var(--accent-danger); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: var(--border-radius-md); font-weight: 600; font-size: 13px; cursor: pointer; transition: all var(--transition-fast);">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
+                Keluar (Logout)
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Pembagian Pos Kebutuhan</h1>
+                <p>Alokasikan pendapatan bulanan Anda ke dalam pos-pos keuangan strategis.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- ALLOCATION STATUS CARD -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-success);">
+                <div class="metric-header">
+                    <span>Total Pendapatan (Income)</span>
+                </div>
+                <div class="metric-value text-success" id="totalIncomeVal">Rp 0</div>
+                <div class="metric-sub">Diambil dari kelola income utama</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-color);">
+                <div class="metric-header">
+                    <span>Total Ter-alokasi (Allocated)</span>
+                </div>
+                <div class="metric-value" id="totalAllocatedVal">Rp 0</div>
+                <div class="metric-sub" id="allocatedPercentSub">0% dari total income</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-warning);" id="remainingCard">
+                <div class="metric-header">
+                    <span>Sisa Belum Dialokasikan</span>
+                </div>
+                <div class="metric-value text-warning" id="remainingAllocationVal">Rp 0</div>
+                <div class="metric-sub" id="remainingStatusSub">Direkomendasikan habis dibagi</div>
+            </div>
+        </div>
+
+        <!-- QUICK ALOCATION PRESETS -->
+        <div class="card">
+            <div class="card-title">✨ Alokasi Instan (Preset Finansial)</div>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">
+                Gunakan pembagian pos otomatis standar finansial populer untuk membagi total pendapatan secara instan.
+            </p>
+            <div class="form-row" style="gap: 15px;">
+                <button class="btn-secondary" style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px;" onclick="applyPreset('50/30/20')">
+                    <span style="font-weight: 700; font-size: 15px; color: var(--accent-color);">Metode 50/30/20</span>
+                    <span style="font-size: 12px; color: var(--text-secondary); text-align: left;">Kebutuhan Pokok (50%), Keinginan/Hiburan (30%), Tabungan/Investasi (20%)</span>
+                </button>
+                <button class="btn-secondary" style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px;" onclick="applyPreset('60/20/20')">
+                    <span style="font-weight: 700; font-size: 15px; color: var(--accent-success);">Metode 60/20/20</span>
+                    <span style="font-size: 12px; color: var(--text-secondary); text-align: left;">Kebutuhan Bulanan (60%), Saving/Darurat (20%), Investasi (20%)</span>
+                </button>
+                <button class="btn-secondary" style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px;" onclick="applyPreset('70/20/10')">
+                    <span style="font-weight: 700; font-size: 15px; color: var(--accent-warning);">Metode 70/20/10</span>
+                    <span style="font-size: 12px; color: var(--text-secondary); text-align: left;">Biaya Hidup (70%), Tabungan (20%), Amal/Lain-lain (10%)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-row" style="grid-template-columns: 1fr 1fr;">
+            
+            <!-- CREATE NEW CUSTOM POS -->
+            <div class="card">
+                <div class="card-title">📝 Tambah / Edit Pos Anggaran Baru</div>
+                <form id="posForm" style="display: flex; flex-direction: column; gap: 20px;">
+                    <input type="hidden" id="posId">
+                    <div class="form-group">
+                        <label for="posName">Nama Pos Pengeluaran</label>
+                        <input type="text" id="posName" placeholder="Contoh: Makan & Groceries, Transportasi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="posLimit">Batas Anggaran Bulanan (Rp)</label>
+                        <input type="number" id="posLimit" placeholder="Contoh: 1500000" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Warna Aksen Visual</label>
+                        <div class="form-row" style="gap: 10px; margin-top: 5px;" id="colorPresets">
+                            <!-- Preset colors generated dynamically -->
+                        </div>
+                        <input type="hidden" id="posColor" value="#8b5cf6">
+                    </div>
+                    <div class="form-row" style="gap: 15px;">
+                        <button type="submit" class="btn-primary" style="flex: 1;" id="submitPosBtn">Tambah Pos</button>
+                        <button type="button" class="btn-secondary" style="display: none;" id="cancelEditBtn" onclick="resetForm()">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- SUMMARY CHART OF BUDGET ALLOCATION -->
+            <div class="card">
+                <div class="card-title">🍩 Proporsi Pos Anggaran Aktif</div>
+                <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 250px;">
+                    <div style="max-height: 260px; max-width: 260px; width: 100%; height: 100%;">
+                        <canvas id="posAllocationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LIST OF ALL BUDGET CATEGORIES -->
+        <div class="card">
+            <div class="card-title">📊 Daftar & Kinerja Pos Pengeluaran Bulanan</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25px;"></th>
+                            <th>Nama Pos</th>
+                            <th>Batas Anggaran</th>
+                            <th>Realisasi Belanja</th>
+                            <th>Sisa Kuota Pos</th>
+                            <th>Status/Progress</th>
+                            <th style="width: 120px; text-align: center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let posAllocationChart = null;
+        const colorOptions = ['#10b981', '#06b6d4', '#6366f1', '#a855f7', '#f59e0b', '#f43f5e', '#ec4899', '#3b82f6'];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPosPage();
+            renderColorSelector();
+
+            document.getElementById('posForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('posId').value;
+                const name = document.getElementById('posName').value;
+                const limit = Number(document.getElementById('posLimit').value);
+                const color = document.getElementById('posColor').value;
+
+                if (id) {
+                    // Update existing
+                    const posIndex = FinanceApp.state.pos.findIndex(p => p.id === id);
+                    if (posIndex > -1) {
+                        FinanceApp.state.pos[posIndex] = { id, name, limit, color };
+                    }
+                } else {
+                    // Create new
+                    FinanceApp.state.pos.push({
+                        id: FinanceApp.generateId('pos'),
+                        name,
+                        limit,
+                        color
+                    });
+                }
+
+                FinanceApp.saveData();
+                resetForm();
+            });
+
+            window.addEventListener('financeDataChanged', () => {
+                renderPosPage();
+            });
+        });
+
+        // Generate custom colors for selector
+        function renderColorSelector() {
+            const container = document.getElementById('colorPresets');
+            container.innerHTML = '';
+            colorOptions.forEach((col, idx) => {
+                const div = document.createElement('div');
+                div.style.backgroundColor = col;
+                div.style.width = '32px';
+                div.style.height = '32px';
+                div.style.borderRadius = '50%';
+                div.style.cursor = 'pointer';
+                div.style.border = idx === 0 ? '3px solid white' : '1px solid var(--border-color)';
+                div.style.transition = 'all 0.1s';
+                div.className = 'color-bubble';
+                div.dataset.color = col;
+
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('.color-bubble').forEach(b => b.style.border = '1px solid var(--border-color)');
+                    div.style.border = '3px solid white';
+                    document.getElementById('posColor').value = col;
+                });
+                
+                container.appendChild(div);
+            });
+        }
+
+        // Render Page Data
+        function renderPosPage() {
+            const totals = FinanceApp.calculateTotals();
+            const totalAllocated = FinanceApp.state.pos.reduce((sum, p) => sum + Number(p.limit), 0);
+            const remainingToAllocate = totals.totalIncome - totalAllocated;
+            const allocatedPercent = totals.totalIncome > 0 ? Math.round((totalAllocated / totals.totalIncome) * 100) : 0;
+
+            // Updates metrics
+            document.getElementById('totalIncomeVal').textContent = FinanceApp.formatRupiah(totals.totalIncome);
+            document.getElementById('totalAllocatedVal').textContent = FinanceApp.formatRupiah(totalAllocated);
+            document.getElementById('allocatedPercentSub').textContent = `${allocatedPercent}% dari total income`;
+            
+            const remainingValEl = document.getElementById('remainingAllocationVal');
+            const remainingStatusEl = document.getElementById('remainingStatusSub');
+            const remainingCard = document.getElementById('remainingCard');
+            
+            remainingValEl.textContent = FinanceApp.formatRupiah(remainingToAllocate);
+            if (remainingToAllocate === 0) {
+                remainingValEl.className = "metric-value text-success";
+                remainingStatusEl.textContent = "Sempurna! 100% pendapatan ter-alokasi. 🎉";
+                remainingCard.style.setProperty('--card-accent', 'var(--accent-success)');
+            } else if (remainingToAllocate < 0) {
+                remainingValEl.className = "metric-value text-danger";
+                remainingStatusEl.textContent = "Anggaran Pos melebihi Total Pendapatan! ⚠️";
+                remainingCard.style.setProperty('--card-accent', 'var(--accent-danger)');
+            } else {
+                remainingValEl.className = "metric-value text-warning";
+                remainingStatusEl.textContent = "Masih ada sisa dana belum dialokasikan.";
+                remainingCard.style.setProperty('--card-accent', 'var(--accent-warning)');
+            }
+
+            // Render table
+            const tableBody = document.getElementById('posTableBody');
+            tableBody.innerHTML = '';
+
+            if (FinanceApp.state.pos.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">Belum ada pos belanja bulanan. Tambahkan atau gunakan Preset di atas!</td></tr>';
+            } else {
+                FinanceApp.state.pos.forEach(pos => {
+                    // Calculate spent
+                    const spent = FinanceApp.state.expenses
+                        .filter(exp => exp.posId === pos.id)
+                        .reduce((sum, exp) => sum + Number(exp.amount), 0);
+                    
+                    const sisa = pos.limit - spent;
+                    const percent = Math.min(Math.round((spent / pos.limit) * 100), 100);
+                    
+                    // Determine state colors
+                    let statusBadge = 'badge-success';
+                    let statusText = 'Aman';
+                    if (spent > pos.limit) {
+                        statusBadge = 'badge-danger';
+                        statusText = 'Overbudget';
+                    } else if (spent >= pos.limit * 0.8) {
+                        statusBadge = 'badge-warning';
+                        statusText = 'Waspada';
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><div style="background-color: ${pos.color}; width: 12px; height: 12px; border-radius: 50%;"></div></td>
+                        <td><strong>${pos.name}</strong></td>
+                        <td>${FinanceApp.formatRupiah(pos.limit)}</td>
+                        <td>${FinanceApp.formatRupiah(spent)}</td>
+                        <td class="${sisa < 0 ? 'text-danger' : 'text-success'}">${FinanceApp.formatRupiah(sisa)}</td>
+                        <td>
+                            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 120px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span class="badge ${statusBadge}">${statusText}</span>
+                                    <span>${percent}%</span>
+                                </div>
+                                <div class="progress-bar-track" style="height: 5px;">
+                                    <div class="progress-bar-fill" style="width: ${percent}%; background: ${pos.color};"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">
+                            <button class="btn-icon" onclick="editPos('${pos.id}')" title="Edit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button class="btn-icon text-danger" onclick="deletePos('${pos.id}')" title="Hapus">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            // Update Chart
+            updateChart();
+        }
+
+        // Apply financial presets
+        function applyPreset(presetType) {
+            const totals = FinanceApp.calculateTotals();
+            if (totals.totalIncome <= 0) {
+                alert("Silakan masukkan nominal Pendapatan Anda terlebih dahulu di halaman Dashboard!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            if (confirm(`Apakah Anda yakin ingin menerapkan preset ${presetType}? Ini akan mereset data Pembagian Pos Anda yang ada saat ini.`)) {
+                const income = totals.totalIncome;
+                
+                if (presetType === '50/30/20') {
+                    FinanceApp.state.pos = [
+                        { id: 'pos_kebutuhan', name: 'Kebutuhan Pokok & Makan (50%)', limit: Math.round(income * 0.5), color: '#10b981' },
+                        { id: 'pos_keinginan', name: 'Keinginan & Hiburan (30%)', limit: Math.round(income * 0.3), color: '#f59e0b' },
+                        { id: 'pos_saving', name: 'Tabungan & Investasi (20%)', limit: Math.round(income * 0.2), color: '#a855f7' }
+                    ];
+                } else if (presetType === '60/20/20') {
+                    FinanceApp.state.pos = [
+                        { id: 'pos_hidup', name: 'Biaya Hidup Bulanan (60%)', limit: Math.round(income * 0.6), color: '#06b6d4' },
+                        { id: 'pos_darurat', name: 'Dana Darurat / Saving (20%)', limit: Math.round(income * 0.2), color: '#a855f7' },
+                        { id: 'pos_invest', name: 'Investasi Masa Depan (20%)', limit: Math.round(income * 0.2), color: '#6366f1' }
+                    ];
+                } else if (presetType === '70/20/10') {
+                    FinanceApp.state.pos = [
+                        { id: 'pos_biaya_hidup', name: 'Kebutuhan Hidup (70%)', limit: Math.round(income * 0.7), color: '#3b82f6' },
+                        { id: 'pos_tabung', name: 'Tabungan (20%)', limit: Math.round(income * 0.2), color: '#a855f7' },
+                        { id: 'pos_amal', name: 'Amal & Sosial (10%)', limit: Math.round(income * 0.1), color: '#ec4899' }
+                    ];
+                }
+
+                FinanceApp.saveData();
+                renderPosPage();
+            }
+        }
+
+        // Edit POS
+        function editPos(id) {
+            const pos = FinanceApp.state.pos.find(p => p.id === id);
+            if (pos) {
+                document.getElementById('posId').value = pos.id;
+                document.getElementById('posName').value = pos.name;
+                document.getElementById('posLimit').value = pos.limit;
+                document.getElementById('posColor').value = pos.color;
+
+                // Mark selected color bubble
+                document.querySelectorAll('.color-bubble').forEach(b => {
+                    if (b.dataset.color === pos.color) {
+                        b.style.border = '3px solid white';
+                    } else {
+                        b.style.border = '1px solid var(--border-color)';
+                    }
+                });
+
+                document.getElementById('submitPosBtn').textContent = "Update Pos";
+                document.getElementById('cancelEditBtn').style.display = "inline-block";
+            }
+        }
+
+        // Delete POS
+        function deletePos(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus pos ini? Data log pengeluaran yang terhubung dengan pos ini TIDAK terhapus, namun kategori pos-nya akan menjadi tidak terdefinisi.")) {
+                FinanceApp.state.pos = FinanceApp.state.pos.filter(p => p.id !== id);
+                FinanceApp.saveData();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('posId').value = "";
+            document.getElementById('posForm').reset();
+            document.getElementById('submitPosBtn').textContent = "Tambah Pos";
+            document.getElementById('cancelEditBtn').style.display = "none";
+            renderColorSelector();
+        }
+
+        // Render allocation chart
+        function updateChart() {
+            const posLabels = FinanceApp.state.pos.map(p => p.name);
+            const posLimits = FinanceApp.state.pos.map(p => p.limit);
+            const posColors = FinanceApp.state.pos.map(p => p.color || '#8b5cf6');
+
+            if (posAllocationChart) posAllocationChart.destroy();
+            
+            const ctx = document.getElementById('posAllocationChart').getContext('2d');
+            if (posLabels.length === 0) {
+                posAllocationChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Belum ada Pos'],
+                        datasets: [{ data: [1], backgroundColor: ['#475569'] }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+            } else {
+                posAllocationChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: posLabels,
+                        datasets: [{
+                            data: posLimits,
+                            backgroundColor: posColors,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return ` ${context.label}: ${FinanceApp.formatRupiah(context.raw)}`;
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

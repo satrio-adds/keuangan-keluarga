@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFinance - Hutang & Cicilan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">SmartFinance</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item active"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Hutang & Cicilan Aktif</h1>
+                <p>Kelola kewajiban cicilan Anda secara teratur dan bayar secara berangsur hingga lunas.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- STATS CARD -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-danger);">
+                <div class="metric-header">
+                    <span>Sisa Pokok Hutang</span>
+                </div>
+                <div class="metric-value text-danger" id="totalDebtRemainingVal">Rp 0</div>
+                <div class="metric-sub">Sisa saldo cicilan yang harus dilunasi</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-success);">
+                <div class="metric-header">
+                    <span>Total Telah Terbayar</span>
+                </div>
+                <div class="metric-value text-success" id="totalDebtPaidVal">Rp 0</div>
+                <div class="metric-sub">Akumulasi seluruh angsuran terkumpul</div>
+            </div>
+        </div>
+
+        <div class="dashboard-row" style="grid-template-columns: 1.2fr 2fr;">
+            
+            <!-- LEFT COLUMN: ADD DEBT & PAYMENT TRANS FORM -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <!-- NEW DEBT FORM -->
+                <div class="card">
+                    <div class="card-title" id="formTitle">💳 Catat Hutang / Cicilan Baru</div>
+                    <form id="debtForm" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="hidden" id="debtId">
+                        
+                        <div class="form-group">
+                            <label for="debtCreditor">Nama Kreditor / Pembelian</label>
+                            <input type="text" id="debtCreditor" placeholder="Contoh: Cicilan Laptop, KPR Rumah" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1.5;">
+                                <label for="debtAmount">Total Pinjaman Pokok (Rp)</label>
+                                <input type="number" id="debtAmount" placeholder="Contoh: 12000000" min="0" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="debtTenor">Tenor (Bulan)</label>
+                                <input type="number" id="debtTenor" value="12" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1.2;">
+                                <label for="debtPaidInit">Telah Terbayar Awal (Rp)</label>
+                                <input type="number" id="debtPaidInit" value="0" min="0" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="debtStartDate">Tanggal Mulai</label>
+                                <input type="date" id="debtStartDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="gap: 15px; margin-top: 10px;">
+                            <button type="submit" class="btn-primary" style="flex: 1;" id="submitDebtBtn">Simpan Cicilan</button>
+                            <button type="button" class="btn-secondary" style="display: none;" id="cancelEditBtn" onclick="resetForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PAY INSTALLMENT DEBT -->
+                <div class="card">
+                    <div class="card-title">💸 Bayar Angsuran Berkala</div>
+                    <form id="payDebtForm" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="form-group">
+                            <label for="payDebtId">Pilih Cicilan / Hutang</label>
+                            <select id="payDebtId" required>
+                                <option value="" disabled selected>-- Pilih Cicilan --</option>
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1.2;">
+                                <label for="payDate">Tanggal Pembayaran</label>
+                                <input type="date" id="payDate" required>
+                            </div>
+                            <div class="form-group" style="flex: 1.5;">
+                                <label for="payAmount">Nominal Angsuran (Rp)</label>
+                                <input type="number" id="payAmount" placeholder="Contoh: 1000000" min="0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 10px;">Catat Pembayaran</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: DYNAMIC DEBT STATS VIEW LIST -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <h3 style="font-size: 18px; font-weight: 700;">📋 Status Pelunasan Cicilan Berangsur</h3>
+                
+                <div class="list-items" id="debtCardsContainer">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('debtStartDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('payDate').value = new Date().toISOString().split('T')[0];
+
+            renderDebtsPage();
+
+            // Submit new Debt goal form
+            document.getElementById('debtForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('debtId').value;
+                const creditor = document.getElementById('debtCreditor').value;
+                const amount = Number(document.getElementById('debtAmount').value);
+                const tenor = Number(document.getElementById('debtTenor').value);
+                const currentPaid = Number(document.getElementById('debtPaidInit').value);
+                const startDate = document.getElementById('debtStartDate').value;
+
+                if (id) {
+                    // Update existing
+                    const dIdx = FinanceApp.state.debts.findIndex(x => x.id === id);
+                    if (dIdx > -1) {
+                        const original = FinanceApp.state.debts[dIdx];
+                        FinanceApp.state.debts[dIdx] = { 
+                            ...original, 
+                            creditor, 
+                            amount, 
+                            tenor, 
+                            currentPaid, 
+                            startDate 
+                        };
+                    }
+                } else {
+                    // Create new
+                    FinanceApp.state.debts.push({
+                        id: FinanceApp.generateId('debt'),
+                        creditor,
+                        amount,
+                        interest: 0,
+                        tenor,
+                        startDate,
+                        currentPaid,
+                        payments: currentPaid > 0 ? [{ id: FinanceApp.generateId('p'), date: startDate, amount: currentPaid }] : []
+                    });
+                }
+
+                FinanceApp.saveData();
+                resetForm();
+            });
+
+            // Submit incremental payments
+            document.getElementById('payDebtForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const debtId = document.getElementById('payDebtId').value;
+                const date = document.getElementById('payDate').value;
+                const amount = Number(document.getElementById('payAmount').value);
+
+                const dIdx = FinanceApp.state.debts.findIndex(x => x.id === debtId);
+                if (dIdx > -1) {
+                    const debt = FinanceApp.state.debts[dIdx];
+                    const remaining = debt.amount - debt.currentPaid;
+                    
+                    if (amount > remaining) {
+                        alert(`Nominal angsuran terlalu besar! Maksimal pelunasan tersisa adalah ${FinanceApp.formatRupiah(remaining)}.`);
+                        return;
+                    }
+
+                    const expenseId = FinanceApp.generateId('exp');
+                    const paymentId = FinanceApp.generateId('p');
+
+                    // Record payment
+                    debt.currentPaid += amount;
+                    debt.payments.push({
+                        id: paymentId,
+                        date,
+                        amount,
+                        expenseId
+                    });
+
+                    // Auto log this as an expense in 'pengeluaran' under appropriate pos if needed, or simply log it.
+                    // We can check if there's a pos with matching name, else uncategorized.
+                    const matchingPos = FinanceApp.state.pos.find(p => p.name.toLowerCase().includes('cicilan') || p.name.toLowerCase().includes('hutang'));
+                    FinanceApp.state.expenses.push({
+                        id: expenseId,
+                        date,
+                        posId: matchingPos ? matchingPos.id : (FinanceApp.state.pos.length > 0 ? FinanceApp.state.pos[0].id : ''),
+                        amount,
+                        description: `Bayar Angsuran: ${debt.creditor}`,
+                        receipt: null
+                    });
+
+                    FinanceApp.saveData();
+                    document.getElementById('payDebtForm').reset();
+                    document.getElementById('payDate').value = new Date().toISOString().split('T')[0];
+                }
+            });
+
+            window.addEventListener('financeDataChanged', () => {
+                renderDebtsPage();
+            });
+        });
+
+        // Main rendering
+        function renderDebtsPage() {
+            const totals = FinanceApp.calculateTotals();
+            
+            const totalDebtOriginal = FinanceApp.state.debts.reduce((sum, d) => sum + Number(d.amount), 0);
+            const totalDebtPaid = FinanceApp.state.debts.reduce((sum, d) => sum + Number(d.currentPaid), 0);
+            const totalDebtRemaining = totalDebtOriginal - totalDebtPaid;
+
+            document.getElementById('totalDebtRemainingVal').textContent = FinanceApp.formatRupiah(totalDebtRemaining);
+            document.getElementById('totalDebtPaidVal').textContent = FinanceApp.formatRupiah(totalDebtPaid);
+
+            // Populate debt options inside pay select
+            const paySelect = document.getElementById('payDebtId');
+            const savedSelectedVal = paySelect.value;
+            paySelect.innerHTML = '<option value="" disabled selected>-- Pilih Cicilan --</option>';
+            
+            FinanceApp.state.debts.forEach(d => {
+                const remaining = d.amount - d.currentPaid;
+                if (remaining > 0) {
+                    paySelect.innerHTML += `<option value="${d.id}">${d.creditor} (Sisa: ${FinanceApp.formatRupiah(remaining)})</option>`;
+                }
+            });
+            if (savedSelectedVal) paySelect.value = savedSelectedVal;
+
+            // Render debts cards
+            const container = document.getElementById('debtCardsContainer');
+            container.innerHTML = '';
+
+            if (FinanceApp.state.debts.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 40px;">Belum ada catatan cicilan/hutang aktif.</div>';
+            } else {
+                FinanceApp.state.debts.forEach(debt => {
+                    const remaining = debt.amount - debt.currentPaid;
+                    const percent = Math.min(Math.round((debt.currentPaid / debt.amount) * 100), 100);
+                    const isFullyPaid = remaining === 0;
+
+                    const item = document.createElement('div');
+                    item.className = 'card';
+                    item.style.padding = '24px';
+                    item.style.gap = '15px';
+                    item.style.setProperty('--card-accent', isFullyPaid ? 'var(--accent-success)' : 'var(--accent-warning)');
+                    item.style.borderLeft = `4px solid ${isFullyPaid ? 'var(--accent-success)' : 'var(--accent-warning)'}`;
+
+                    // Compile payment histories html
+                    let historyHtml = '';
+                    if (debt.payments && debt.payments.length > 0) {
+                        historyHtml = `
+                            <div style="margin-top: 10px; border-top: 1px dashed var(--border-color); padding-top: 10px;">
+                                <span style="font-size: 11px; font-weight: bold; color: var(--text-secondary); text-transform: uppercase;">Riwayat Angsuran:</span>
+                                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 120px; overflow-y: auto;">
+                                    ${debt.payments.map(p => `
+                                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-primary);">
+                                            <span>Tanggal ${formatDateText(p.date)}</span>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <strong>${FinanceApp.formatRupiah(p.amount)}</strong>
+                                                <button class="btn-icon" onclick="editPayment('${debt.id}', '${p.id}')" title="Edit Angsuran" style="padding: 2px;">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 12px; height: 12px;"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
+                                                </button>
+                                                <button class="btn-icon text-danger" onclick="deletePayment('${debt.id}', '${p.id}')" title="Hapus Angsuran" style="padding: 2px;">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 12px; height: 12px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        historyHtml = '<div style="font-size: 11px; color: var(--text-secondary); margin-top: 8px;">Belum ada riwayat pembayaran dicatat.</div>';
+                    }
+
+                    item.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h4 style="font-size: 16px; font-weight: 700;">${debt.creditor}</h4>
+                                <span style="font-size: 11px; color: var(--text-secondary);">Mulai: ${formatDateText(debt.startDate)} | Tenor: ${debt.tenor} Bulan</span>
+                            </div>
+                            <span class="badge ${isFullyPaid ? 'badge-success' : 'badge-danger'}">${isFullyPaid ? 'LUNAS' : 'DICICIL'}</span>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                                <span>Terbayar: ${FinanceApp.formatRupiah(debt.currentPaid)}</span>
+                                <span style="color: var(--text-secondary);">Total: ${FinanceApp.formatRupiah(debt.amount)}</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-track" style="height: 6px;">
+                                    <div class="progress-bar-fill" style="width: ${percent}%; background: linear-gradient(90deg, var(--accent-warning), var(--accent-danger));"></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 2px;">
+                                <span>Sisa Hutang: <strong class="text-danger">${FinanceApp.formatRupiah(remaining)}</strong></span>
+                                <span>Progres Pelunasan: ${percent}%</span>
+                            </div>
+                        </div>
+
+                        ${historyHtml}
+
+                        <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 4px;">
+                            <button class="btn-icon" onclick="editDebt('${debt.id}')" title="Edit Cicilan">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button class="btn-icon text-danger" onclick="deleteDebt('${debt.id}')" title="Hapus Catatan">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    `;
+
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        // Edit Debt
+        function editDebt(id) {
+            const d = FinanceApp.state.debts.find(x => x.id === id);
+            if (d) {
+                document.getElementById('debtId').value = d.id;
+                document.getElementById('debtCreditor').value = d.creditor;
+                document.getElementById('debtAmount').value = d.amount;
+                document.getElementById('debtTenor').value = d.tenor;
+                document.getElementById('debtPaidInit').value = d.currentPaid;
+                document.getElementById('debtStartDate').value = d.startDate;
+
+                document.getElementById('formTitle').textContent = "✏️ Edit Catatan Cicilan";
+                document.getElementById('submitDebtBtn').textContent = "Update Cicilan";
+                document.getElementById('cancelEditBtn').style.display = "inline-block";
+            }
+        }
+
+        // Delete Debt
+        function deleteDebt(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus catatan cicilan ini secara permanen? Seluruh riwayat pembayaran juga akan dihapus.")) {
+                FinanceApp.state.debts = FinanceApp.state.debts.filter(x => x.id !== id);
+                FinanceApp.saveData();
+            }
+        }
+
+        // Edit Individual Payment
+        function editPayment(debtId, paymentId) {
+            const debt = FinanceApp.state.debts.find(x => x.id === debtId);
+            if (!debt) return;
+            
+            const payment = debt.payments.find(p => p.id === paymentId);
+            if (!payment) return;
+            
+            const newAmountStr = prompt(`Masukkan nominal angsuran baru untuk ${debt.creditor} pada ${formatDateText(payment.date)}:`, payment.amount);
+            if (newAmountStr === null) return; // user cancelled
+            
+            const newAmount = Number(newAmountStr);
+            if (isNaN(newAmount) || newAmount <= 0) {
+                alert("Nominal angsuran tidak valid!");
+                return;
+            }
+            
+            // Check if new total exceeds original debt amount
+            const delta = newAmount - payment.amount;
+            const remaining = debt.amount - debt.currentPaid;
+            if (delta > remaining) {
+                alert(`Nominal baru terlalu besar! Melampaui total cicilan. Maksimal penambahan adalah ${FinanceApp.formatRupiah(remaining)}.`);
+                return;
+            }
+            
+            // Update debt paid amount
+            debt.currentPaid += delta;
+            payment.amount = newAmount;
+            
+            // Update corresponding expense in state if it exists
+            if (payment.expenseId) {
+                const exp = FinanceApp.state.expenses.find(x => x.id === payment.expenseId);
+                if (exp) {
+                    exp.amount = newAmount;
+                }
+            } else {
+                // Backward compatibility
+                const exp = FinanceApp.state.expenses.find(x => x.description.includes(debt.creditor) && x.date === payment.date && Math.abs(x.amount - payment.amount) < 10);
+                if (exp) {
+                    exp.amount = newAmount;
+                }
+            }
+            
+            FinanceApp.saveData();
+            alert("Nominal angsuran berhasil diubah!");
+        }
+
+        // Delete Individual Payment
+        function deletePayment(debtId, paymentId) {
+            if (confirm("Apakah Anda yakin ingin menghapus transaksi angsuran ini? Sisa pokok hutang akan bertambah kembali.")) {
+                const debt = FinanceApp.state.debts.find(x => x.id === debtId);
+                if (!debt) return;
+                
+                const paymentIdx = debt.payments.findIndex(p => p.id === paymentId);
+                if (paymentIdx > -1) {
+                    const payment = debt.payments[paymentIdx];
+                    
+                    // Deduct from paid sum
+                    debt.currentPaid -= payment.amount;
+                    
+                    // Remove corresponding expense
+                    if (payment.expenseId) {
+                        FinanceApp.state.expenses = FinanceApp.state.expenses.filter(x => x.id !== payment.expenseId);
+                    }
+                    
+                    // Remove payment
+                    debt.payments.splice(paymentIdx, 1);
+                    
+                    FinanceApp.saveData();
+                    alert("Transaksi angsuran berhasil dihapus!");
+                }
+            }
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('debtId').value = '';
+            document.getElementById('debtForm').reset();
+            document.getElementById('debtStartDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('formTitle').textContent = "💳 Catat Hutang / Cicilan Baru";
+            document.getElementById('submitDebtBtn').textContent = "Simpan Cicilan";
+            document.getElementById('cancelEditBtn').style.display = "none";
+        }
+
+        // Utility Date Formatter
+        function formatDateText(dateStr) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('id-ID', options);
+        }
+    </script>
+</body>
+</html>

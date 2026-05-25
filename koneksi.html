@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFinance - Sinkronisasi Google Sheets</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Extra styles for koneksi.html */
+        .tutorial-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .step-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .step-number {
+            background-color: var(--accent-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .step-desc {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .step-desc strong {
+            color: var(--text-primary);
+        }
+        code {
+            background-color: var(--bg-input);
+            color: var(--accent-saving);
+            padding: 2px 6px;
+            border-radius: var(--border-radius-sm);
+            font-family: monospace;
+            font-size: 13px;
+        }
+        .code-block-container {
+            position: relative;
+            margin-top: 15px;
+        }
+        .code-block {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            max-height: 350px;
+            white-space: pre;
+        }
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: var(--border-radius-sm);
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .btn-copy:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">SmartFinance</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item active"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Sinkronisasi Google Sheets</h1>
+                <p>Hubungkan aplikasi dengan spreadsheet pribadi Anda sebagai database cloud serverless yang aman.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-row" style="grid-template-columns: 1fr 1fr;">
+            
+            <!-- LEFT COLUMN: SHEETS URL SETTING -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <div class="card">
+                    <div class="card-title">🔗 Hubungkan Spreadsheet Anda</div>
+                    
+                    <form id="koneksiForm" style="display: flex; flex-direction: column; gap: 15px;">
+                        <div class="form-group">
+                            <label for="webAppUrl">Google Apps Script Web App URL</label>
+                            <input type="url" id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec" required style="width: 100%;">
+                            <span style="font-size: 11px; color: var(--text-secondary); line-height: 1.4;">
+                                Pastikan URL berakhiran <code>/exec</code>. Endpoint ini akan digunakan secara aman untuk mengirimkan data keuangan Anda.
+                            </span>
+                        </div>
+                        
+                        <div class="form-row" style="gap: 15px; margin-top: 10px;">
+                            <button type="submit" class="btn-primary" style="flex: 1;">Simpan Konfigurasi</button>
+                            <button type="button" class="btn-secondary" id="testSyncBtn" style="flex: 1;">Tes Sinkronisasi</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📖 Panduan Singkat Hubungkan Sheets</div>
+                    <div class="tutorial-steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-desc">
+                                Buat spreadsheet kosong baru di <a href="https://sheets.google.com" target="_blank" style="color: var(--accent-color); font-weight: 600;">Google Sheets</a>.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-desc">
+                                Pada menu atas Google Sheet, pilih <strong>Extensions (Ekstensi)</strong> &gt; <strong>Apps Script</strong>.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-desc">
+                                Hapus semua kode default di dalam editor Apps Script, lalu <strong>salin dan tempel (paste)</strong> seluruh script backend yang ada di kolom sebelah kanan.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-desc">
+                                Klik tombol <strong>Deploy</strong> (Kanan Atas) &gt; <strong>New Deployment</strong>. Pilih tipe deployment <strong>Web App</strong> (ikon gerigi).
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-desc">
+                                Set konfigurasi:<br>
+                                - <em>Execute as:</em> <strong>Me (email Anda)</strong><br>
+                                - <em>Who has access:</em> <strong>Anyone</strong> (Penting agar web browser dapat mengirim data).<br>
+                                Klik <strong>Deploy</strong>, izinkan akses akun Google Anda jika diminta, lalu salin <strong>Web App URL</strong> yang dihasilkan.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">6</div>
+                            <div class="step-desc">
+                                Tempel URL tersebut pada kolom input di atas, klik <strong>Simpan</strong> lalu <strong>Tes Sinkronisasi</strong>!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: APPS SCRIPT CODE -->
+            <div class="card" style="position: relative;">
+                <div class="card-title">💻 Google Apps Script Code</div>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-top: -10px;">
+                    Tempelkan kode di bawah ini pada Google Apps Script Anda. Kode ini mengotomatiskan pembuatan tabel dan pengisian baris data.
+                </p>
+                
+                <div class="code-block-container">
+                    <button class="btn-copy" id="copyCodeBtn">Salin Kode</button>
+                    <pre class="code-block" id="scriptCode">/* 
+  SmartFinance - Google Apps Script Cloud Sync Backend
+  Salin kode ini dan tempatkan pada Google Apps Script Anda.
+*/
+
+function doPost(e) {
+  try {
+    // Parsing JSON payload
+    var payload = JSON.parse(e.postData.contents);
+    var action = payload.action;
+    var state = payload.data;
+    
+    if (action === 'syncData') {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      
+      // 1. Sync Income (Pendapatan)
+      syncSheetData(ss, 'Pendapatan', ['ID', 'Sumber Pendapatan', 'Nominal'], state.income, function(item) {
+        return [item.id, item.source, item.amount];
+      });
+      
+      // 2. Sync Pos Allocation (Kategori Pos)
+      syncSheetData(ss, 'Kategori Pos', ['ID', 'Nama Pos', 'Limit Bulanan', 'Warna Accent'], state.pos, function(item) {
+        return [item.id, item.name, item.limit, item.color];
+      });
+      
+      // 3. Sync Expenses (Log Pengeluaran)
+      syncSheetData(ss, 'Log Pengeluaran', ['ID', 'Tanggal', 'Nominal', 'Deskripsi', 'ID Pos', 'Kategori Pos', 'Memiliki Struk?'], state.expenses, function(item) {
+        var posName = 'Tidak Diketahui';
+        if (state.pos) {
+          var found = state.pos.find(function(p) { return p.id === item.posId; });
+          if (found) posName = found.name;
+        }
+        return [
+          item.id, 
+          item.date, 
+          item.amount, 
+          item.description, 
+          item.posId, 
+          posName,
+          item.receipt ? 'Ya (Base64 di LocalStorage)' : 'Tidak'
+        ];
+      });
+      
+      // 4. Sync Investments (Investasi)
+      syncSheetData(ss, 'Investasi', ['ID', 'Jenis', 'Nama Portofolio', 'Nominal', 'Tanggal Beli'], state.investments, function(item) {
+        return [item.id, item.type, item.name, item.amount, item.date];
+      });
+      
+      // 5. Sync Savings (Tabungan)
+      syncSheetData(ss, 'Tabungan', ['ID', 'Nama Tabungan', 'Target Dana', 'Saldo Sekarang', 'Tenggat Waktu'], state.savings, function(item) {
+        return [item.id, item.name, item.target, item.current, item.deadline];
+      });
+      
+      // 6. Sync Wishlist
+      syncSheetData(ss, 'Wishlist', ['ID', 'Nama Barang', 'Harga', 'Prioritas', 'Link Beli', 'Status Beli', 'ID Tabungan Terkait'], state.wishlist, function(item) {
+        return [item.id, item.name, item.price, item.priority, item.link, item.purchased ? 'Sudah Dibeli' : 'Belum Dibeli', item.savingId];
+      });
+      
+      // 7. Sync Debts (Hutang & Cicilan)
+      syncSheetData(ss, 'Hutang & Cicilan', ['ID', 'Nama Kreditor', 'Total Pinjaman', 'Tenor (Bulan)', 'Tanggal Mulai', 'Total Terbayar', 'Sisa Hutang'], state.debts, function(item) {
+        return [item.id, item.creditor, item.amount, item.tenor, item.startDate, item.currentPaid, item.amount - item.currentPaid];
+      });
+      
+      return ContentService.createTextOutput(JSON.stringify({
+        status: 'success',
+        message: 'Sync data SmartFinance berhasil!'
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'error',
+      message: 'Aksi tidak dikenal.'
+    })).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'error',
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Helper to handle Sheet existence, clear old, add header, write new rows
+function syncSheetData(ss, sheetName, headers, dataArray, rowMapperFunc) {
+  var sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+  } else {
+    sheet.clear(); // Clear existing content to overwrite with current state
+  }
+  
+  // Write headers
+  sheet.appendRow(headers);
+  
+  if (dataArray && dataArray.length > 0) {
+    var rowsToWrite = dataArray.map(rowMapperFunc);
+    
+    // Write in batch for high performance
+    var range = sheet.getRange(2, 1, rowsToWrite.length, headers.length);
+    range.setValues(rowsToWrite);
+  }
+  
+  // Format header row style
+  var headerRange = sheet.getRange(1, 1, 1, headers.length);
+  headerRange.setFontWeight('bold');
+  headerRange.setBackground('#e2e8f0');
+  sheet.setFrozenRows(1);
+  sheet.autoResizeColumns(1, headers.length);
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR KONEKSI.HTML -->
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load current saved WebApp URL
+            const urlInput = document.getElementById('webAppUrl');
+            urlInput.value = FinanceApp.state.sheetsConfig.webAppUrl || '';
+
+            // Handle Save Configuration
+            document.getElementById('koneksiForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const url = urlInput.value.trim();
+                
+                FinanceApp.state.sheetsConfig.webAppUrl = url;
+                FinanceApp.saveData();
+                alert('Konfigurasi berhasil disimpan!');
+            });
+
+            // Handle Test Sync
+            document.getElementById('testSyncBtn').addEventListener('click', async () => {
+                const url = urlInput.value.trim();
+                if (!url) {
+                    alert('Silakan masukkan Web App URL terlebih dahulu!');
+                    return;
+                }
+
+                // Temporary save for testing
+                FinanceApp.state.sheetsConfig.webAppUrl = url;
+                FinanceApp.saveData();
+
+                // Trigger sync
+                await FinanceApp.syncToCloud();
+            });
+
+            // Copy Code to Clipboard handler
+            document.getElementById('copyCodeBtn').addEventListener('click', () => {
+                const codeText = document.getElementById('scriptCode').innerText;
+                
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const copyBtn = document.getElementById('copyCodeBtn');
+                    copyBtn.textContent = 'Tersalin!';
+                    copyBtn.style.borderColor = 'var(--accent-success)';
+                    copyBtn.style.color = 'var(--accent-success)';
+                    
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Salin Kode';
+                        copyBtn.style.borderColor = 'var(--border-color)';
+                        copyBtn.style.color = 'var(--text-primary)';
+                    }, 2000);
+                }).catch(err => {
+                    alert('Gagal menyalin kode: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

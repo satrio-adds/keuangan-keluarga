@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinePlan - Dashboard Utama</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">FinePlan</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <button class="btn-secondary w-full" id="logoutSidebarBtn" style="background-color: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.2); color: var(--accent-danger); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: var(--border-radius-md); font-weight: 600; font-size: 13px; cursor: pointer; transition: all var(--transition-fast);">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
+                Keluar (Logout)
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1 id="greeting">Selamat Datang</h1>
+                <p>Pantau & atur kesehatan keuangan bulanan Anda dengan mudah.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- METRICS CARDS -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-saving);">
+                <div class="metric-header">
+                    <span>Kekayaan Bersih (Net Wealth)</span>
+                    <div class="icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                </div>
+                <div class="metric-value" id="netWorthVal">Rp 0</div>
+                <div class="metric-sub">(Saving + Investasi - Hutang)</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-success);">
+                <div class="metric-header">
+                    <span>Total Pendapatan (Income)</span>
+                    <div class="icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                    </div>
+                </div>
+                <div class="metric-value text-success" id="incomeVal">Rp 0</div>
+                <div class="metric-sub">Bisa di-adjust dari beberapa income</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-danger);">
+                <div class="metric-header">
+                    <span>Total Pengeluaran (Expense)</span>
+                    <div class="icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6" /></svg>
+                    </div>
+                </div>
+                <div class="metric-value text-danger" id="expenseVal">Rp 0</div>
+                <div class="metric-sub">Kumulatif pengeluaran harian</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-warning);">
+                <div class="metric-header">
+                    <span>Total Hutang / Cicilan</span>
+                    <div class="icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                </div>
+                <div class="metric-value text-warning" id="debtVal">Rp 0</div>
+                <div class="metric-sub">Kewajiban tersisa untuk dicicil</div>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <div class="dashboard-row">
+            <!-- LEFT COLUMN -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <!-- MULTI-INCOME CALCULATOR -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>💰 Kelola Sumber Pendapatan (Multi-Income)</span>
+                        <span class="badge badge-success" id="totalIncomeBadge">Rp 0</span>
+                    </div>
+                    
+                    <form id="incomeForm" class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label for="incomeSource">Sumber Pendapatan</label>
+                            <input type="text" id="incomeSource" placeholder="Contoh: Gaji Pokok, Side Hustle, dll." required>
+                        </div>
+                        <div class="form-group" style="flex: 1.5;">
+                            <label for="incomeAmount">Nominal (Rp)</label>
+                            <input type="number" id="incomeAmount" placeholder="Contoh: 5000000" min="0" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; align-self: flex-end;">
+                            <button type="submit" class="btn-primary" style="height: 46px; width: 100%;">Tambah</button>
+                        </div>
+                    </form>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sumber Pendapatan</th>
+                                    <th>Nominal</th>
+                                    <th style="width: 80px; text-align: center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incomeTableBody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CHARTS VISUAL -->
+                <div class="card">
+                    <div class="card-title">📊 Laporan & Tren Visual Finansial</div>
+                    <div class="form-row" style="gap: 30px;">
+                        <div style="flex: 1; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <h5 style="margin-bottom: 15px; font-weight: 600; font-size: 13px; text-transform: uppercase; color: var(--text-secondary);">Proporsi Anggaran Pos</h5>
+                            <div style="max-height: 220px; max-width: 220px; width: 100%; height: 100%;">
+                                <canvas id="budgetPropChart"></canvas>
+                            </div>
+                        </div>
+                        <div style="flex: 1.5; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <h5 style="margin-bottom: 15px; font-weight: 600; font-size: 13px; text-transform: uppercase; color: var(--text-secondary);">Perbandingan Rencana vs Aktual</h5>
+                            <div style="width: 100%; height: 220px;">
+                                <canvas id="spendingComparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <!-- SAVING GOALS -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🎯 Progress Tabungan / Saving</span>
+                        <a href="tabungan.html" class="badge badge-info" style="text-decoration: none;">Detail</a>
+                    </div>
+                    <div class="list-items" id="savingGoalsList">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- OUTSTANDING DEBTS -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>💳 Progress Pelunasan Cicilan</span>
+                        <a href="hutang.html" class="badge badge-warning" style="text-decoration: none;">Detail</a>
+                    </div>
+                    <div class="list-items" id="debtsList">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS LOGIC SPECIFIC TO INDEX.HTML -->
+    <script src="app.js"></script>
+    <script>
+        // Store chart instances
+        let budgetPropChart = null;
+        let spendingComparisonChart = null;
+
+        // Initialize dashboard UI
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDashboard();
+
+            // Set greeting based on local time
+            const hour = new Date().getHours();
+            let greeting = 'Selamat Pagi';
+            if (hour >= 12 && hour < 15) greeting = 'Selamat Siang';
+            else if (hour >= 15 && hour < 18) greeting = 'Selamat Sore';
+            else if (hour >= 18 || hour < 4) greeting = 'Selamat Malam';
+            
+            const userName = FinanceApp.state.currentUser ? FinanceApp.state.currentUser.name : 'Pengguna';
+            document.getElementById('greeting').textContent = `${greeting}, ${userName}!`;
+
+            // Form income submit
+            document.getElementById('incomeForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const source = document.getElementById('incomeSource').value;
+                const amount = Number(document.getElementById('incomeAmount').value);
+
+                FinanceApp.state.income.push({
+                    id: FinanceApp.generateId('inc'),
+                    source,
+                    amount
+                });
+                
+                FinanceApp.saveData();
+                document.getElementById('incomeForm').reset();
+            });
+
+            // Listen for global data changes
+            window.addEventListener('financeDataChanged', () => {
+                renderDashboard();
+            });
+        });
+
+        // Main render function for Dashboard
+        function renderDashboard() {
+            const data = FinanceApp.calculateTotals();
+
+            // 1. Update metric values
+            document.getElementById('netWorthVal').textContent = FinanceApp.formatRupiah(data.netWorth);
+            document.getElementById('incomeVal').textContent = FinanceApp.formatRupiah(data.totalIncome);
+            document.getElementById('expenseVal').textContent = FinanceApp.formatRupiah(data.totalExpenses);
+            document.getElementById('debtVal').textContent = FinanceApp.formatRupiah(data.totalOutstandingDebt);
+
+            document.getElementById('totalIncomeBadge').textContent = FinanceApp.formatRupiah(data.totalIncome);
+
+            // 2. Render multi-income table
+            const tableBody = document.getElementById('incomeTableBody');
+            tableBody.innerHTML = '';
+            
+            if (FinanceApp.state.income.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--text-secondary);">Belum ada data pendapatan. Silakan tambahkan di atas.</td></tr>';
+            } else {
+                FinanceApp.state.income.forEach(inc => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${inc.source}</strong></td>
+                        <td>${FinanceApp.formatRupiah(inc.amount)}</td>
+                        <td style="text-align: center;">
+                            <button class="btn-icon text-danger" onclick="deleteIncome('${inc.id}')" title="Hapus">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            // 3. Render Saving Goals progress
+            const savingList = document.getElementById('savingGoalsList');
+            savingList.innerHTML = '';
+
+            if (FinanceApp.state.savings.length === 0) {
+                savingList.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 15px;">Belum ada target tabungan.</div>';
+            } else {
+                FinanceApp.state.savings.slice(0, 3).forEach(sav => {
+                    const percent = Math.min(Math.round((sav.current / sav.target) * 100), 100);
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span class="list-item-title">${sav.name}</span>
+                                <span class="list-item-value">${FinanceApp.formatRupiah(sav.current)} / ${FinanceApp.formatRupiah(sav.target)}</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" style="width: ${percent}%;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary);">
+                                    <span>Progress</span>
+                                    <span>${percent}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    savingList.appendChild(item);
+                });
+            }
+
+            // 4. Render Debts progress
+            const debtList = document.getElementById('debtsList');
+            debtList.innerHTML = '';
+
+            if (FinanceApp.state.debts.length === 0) {
+                debtList.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 15px;">Belum ada cicilan/hutang aktif.</div>';
+            } else {
+                FinanceApp.state.debts.slice(0, 3).forEach(debt => {
+                    const percent = Math.min(Math.round((debt.currentPaid / debt.amount) * 100), 100);
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span class="list-item-title">${debt.creditor}</span>
+                                <span class="list-item-value">${FinanceApp.formatRupiah(debt.currentPaid)} / ${FinanceApp.formatRupiah(debt.amount)}</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" style="width: ${percent}%; background: linear-gradient(90deg, var(--accent-warning), var(--accent-danger));"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary);">
+                                    <span>Pelunasan</span>
+                                    <span>${percent}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    debtList.appendChild(item);
+                });
+            }
+
+            // 5. Update Charts
+            updateCharts();
+        }
+
+        // Delete income handler
+        function deleteIncome(id) {
+            FinanceApp.state.income = FinanceApp.state.income.filter(inc => inc.id !== id);
+            FinanceApp.saveData();
+        }
+
+        // Render / update visual charts with Chart.js
+        function updateCharts() {
+            // Doughnut Chart - Proporsi Anggaran Pos
+            const posLabels = FinanceApp.state.pos.map(p => p.name);
+            const posLimits = FinanceApp.state.pos.map(p => p.limit);
+            const posColors = FinanceApp.state.pos.map(p => p.color || '#8b5cf6');
+
+            if (budgetPropChart) budgetPropChart.destroy();
+            
+            const budgetCtx = document.getElementById('budgetPropChart').getContext('2d');
+            if (posLabels.length === 0) {
+                // Mock chart if no categories
+                budgetPropChart = new Chart(budgetCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Belum ada Pos'],
+                        datasets: [{ data: [1], backgroundColor: ['#475569'] }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+            } else {
+                budgetPropChart = new Chart(budgetCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: posLabels,
+                        datasets: [{
+                            data: posLimits,
+                            backgroundColor: posColors,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return ` ${context.label}: ${FinanceApp.formatRupiah(context.raw)}`;
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+
+            // Bar Chart - Rencana vs Realisasi Belanja
+            const barLabels = FinanceApp.state.pos.map(p => p.name.length > 12 ? p.name.substring(0, 12) + '...' : p.name);
+            const plannedValues = FinanceApp.state.pos.map(p => p.limit);
+            
+            // Calculate actual spending per pos
+            const actualValues = FinanceApp.state.pos.map(p => {
+                return FinanceApp.state.expenses
+                    .filter(exp => exp.posId === p.id)
+                    .reduce((sum, exp) => sum + Number(exp.amount), 0);
+            });
+
+            if (spendingComparisonChart) spendingComparisonChart.destroy();
+            
+            const spCtx = document.getElementById('spendingComparisonChart').getContext('2d');
+            
+            // Extract colors for styling
+            const style = getComputedStyle(document.body);
+            const textMuted = style.getPropertyValue('--text-secondary').trim();
+
+            spendingComparisonChart = new Chart(spCtx, {
+                type: 'bar',
+                data: {
+                    labels: barLabels.length > 0 ? barLabels : ['Empty'],
+                    datasets: [
+                        {
+                            label: 'Rencana Pos',
+                            data: plannedValues.length > 0 ? plannedValues : [0],
+                            backgroundColor: 'rgba(99, 102, 241, 0.4)',
+                            borderColor: '#6366f1',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Aktual Belanja',
+                            data: actualValues.length > 0 ? actualValues : [0],
+                            backgroundColor: 'rgba(244, 63, 94, 0.7)',
+                            borderColor: '#f43f5e',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textMuted, font: { family: 'Outfit', size: 10 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: {
+                                color: textMuted,
+                                font: { family: 'Outfit', size: 9 },
+                                callback: function(value) {
+                                    return value >= 1000000 ? (value / 1000000) + 'M' : value >= 1000 ? (value / 1000) + 'k' : value;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { color: textMuted, font: { family: 'Outfit', size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

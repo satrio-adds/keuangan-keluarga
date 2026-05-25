@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFinance - Pengeluaran Harian & Struk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">SmartFinance</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item active"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Log Pengeluaran Harian</h1>
+                <p>Catat pengeluaran harian dan kelola berkas struk fisik Anda secara digital.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- QUICK SUMMARY METRICS -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-danger);">
+                <div class="metric-header">
+                    <span>Pengeluaran Bulan Ini</span>
+                </div>
+                <div class="metric-value text-danger" id="totalExpenseVal">Rp 0</div>
+                <div class="metric-sub">Kumulatif seluruh pengeluaran</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-warning);">
+                <div class="metric-header">
+                    <span>Pengeluaran Hari Ini</span>
+                </div>
+                <div class="metric-value" id="todayExpenseVal">Rp 0</div>
+                <div class="metric-sub" id="todayCountSub">0 Transaksi hari ini</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-color);">
+                <div class="metric-header">
+                    <span>Persentase Pengeluaran / Gaji</span>
+                </div>
+                <div class="metric-value" id="expenseRatioVal">0%</div>
+                <div class="metric-sub">Rasio pengeluaran vs total gaji</div>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT ROW -->
+        <div class="dashboard-row">
+            
+            <!-- LEFT CARD: ADD / EDIT EXPENSE -->
+            <div class="card">
+                <div class="card-title" id="formTitle">📝 Catat Transaksi Pengeluaran</div>
+                
+                <form id="expenseForm" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="hidden" id="expenseId">
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="expenseDate">Tanggal Transaksi</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="expensePos">Hubungkan ke Pos Bulanan</label>
+                            <select id="expensePos" required>
+                                <option value="" disabled selected>-- Pilih Pos --</option>
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="expenseAmount">Nominal Belanja (Rp)</label>
+                            <input type="number" id="expenseAmount" placeholder="Contoh: 50000" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDesc">Keterangan / Detail Belanja</label>
+                        <input type="text" id="expenseDesc" placeholder="Contoh: Beli Makan Siang, Bensin Motor" required>
+                    </div>
+
+                    <!-- Receipt Drag & Drop Uploader -->
+                    <div class="form-group">
+                        <label>Unggah Struk Fisik (Opsional)</label>
+                        <div class="upload-container" id="dropArea">
+                            <span class="upload-icon">📷</span>
+                            <span class="upload-text">Tarik struk belanja ke sini atau <strong>klik untuk upload</strong></span>
+                            <span class="upload-hint">Format file: JPG, PNG, WEBP (Maks 3MB)</span>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="upload-preview" id="receiptPreview" style="display: none;">
+                            <!-- Filled dynamically -->
+                        </div>
+                        <input type="hidden" id="receiptBase64">
+                    </div>
+
+                    <div class="form-row" style="gap: 15px; margin-top: 10px;">
+                        <button type="submit" class="btn-primary" style="flex: 1;" id="submitExpenseBtn">Simpan Transaksi</button>
+                        <button type="button" class="btn-secondary" style="display: none;" id="cancelEditBtn" onclick="resetForm()">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT CARD: LOG AND RECAP TABLE -->
+            <div class="card" style="gap: 15px;">
+                <div class="card-title">🔍 Riwayat & Rekapitulasi Pengeluaran</div>
+                
+                <!-- Filters row -->
+                <div class="form-row" style="gap: 10px; background-color: var(--bg-input); padding: 12px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color);">
+                    <div class="form-group" style="flex: 1.2;">
+                        <label for="filterPos" style="font-size: 10px;">Filter Pos</label>
+                        <select id="filterPos" style="padding: 8px 12px; font-size: 12px;">
+                            <option value="all">Semua Pos</option>
+                            <!-- Loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="filterDateStart" style="font-size: 10px;">Dari Tanggal</label>
+                        <input type="date" id="filterDateStart" style="padding: 8px 12px; font-size: 12px;">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="filterDateEnd" style="font-size: 10px;">Sampai Tanggal</label>
+                        <input type="date" id="filterDateEnd" style="padding: 8px 12px; font-size: 12px;">
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pos Alokasi</th>
+                                <th>Deskripsi</th>
+                                <th>Nominal</th>
+                                <th style="text-align: center; width: 60px;">Struk</th>
+                                <th style="text-align: center; width: 100px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL VIEW RECEIPT -->
+    <div class="modal" id="receiptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Berkas Struk Pembayaran</span>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalReceiptImg" src="" alt="Struk Belanja">
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set input date default today
+            document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+
+            renderExpensePage();
+            setupDragAndDrop();
+            setupModal();
+            setupFilterListeners();
+
+            // Submit Form
+            document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('expenseId').value;
+                const date = document.getElementById('expenseDate').value;
+                const posId = document.getElementById('expensePos').value;
+                const amount = Number(document.getElementById('expenseAmount').value);
+                const description = document.getElementById('expenseDesc').value;
+                const receipt = document.getElementById('receiptBase64').value || null;
+
+                if (id) {
+                    // Update
+                    const expIdx = FinanceApp.state.expenses.findIndex(x => x.id === id);
+                    if (expIdx > -1) {
+                        FinanceApp.state.expenses[expIdx] = { id, date, posId, amount, description, receipt };
+                    }
+                } else {
+                    // Create
+                    FinanceApp.state.expenses.push({
+                        id: FinanceApp.generateId('exp'),
+                        date,
+                        posId,
+                        amount,
+                        description,
+                        receipt
+                    });
+                }
+
+                FinanceApp.saveData();
+                resetForm();
+            });
+
+            // Listen global updates
+            window.addEventListener('financeDataChanged', () => {
+                renderExpensePage();
+            });
+        });
+
+        // Setup drop-down select option loader
+        function renderExpensePage() {
+            const totals = FinanceApp.calculateTotals();
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            // 1. Update general stats
+            document.getElementById('totalExpenseVal').textContent = FinanceApp.formatRupiah(totals.totalExpenses);
+            
+            const todayExpenses = FinanceApp.state.expenses.filter(e => e.date === todayStr);
+            const todaySum = todayExpenses.reduce((sum, e) => sum + Number(e.amount), 0);
+            document.getElementById('todayExpenseVal').textContent = FinanceApp.formatRupiah(todaySum);
+            document.getElementById('todayCountSub').textContent = `${todayExpenses.length} Transaksi hari ini`;
+
+            const ratio = totals.totalIncome > 0 ? Math.round((totals.totalExpenses / totals.totalIncome) * 100) : 0;
+            document.getElementById('expenseRatioVal').textContent = `${ratio}%`;
+
+            // 2. Load pos selectors
+            const expensePosSelect = document.getElementById('expensePos');
+            const filterPosSelect = document.getElementById('filterPos');
+            
+            const savedSelectedPos = expensePosSelect.value;
+            const savedFilterPos = filterPosSelect.value;
+
+            // Clear dynamic values
+            expensePosSelect.innerHTML = '<option value="" disabled selected>-- Pilih Pos --</option>';
+            filterPosSelect.innerHTML = '<option value="all">Semua Pos</option>';
+
+            FinanceApp.state.pos.forEach(pos => {
+                // Populate selectors
+                expensePosSelect.innerHTML += `<option value="${pos.id}">${pos.name} (${FinanceApp.formatRupiah(pos.limit)})</option>`;
+                filterPosSelect.innerHTML += `<option value="${pos.id}">${pos.name}</option>`;
+            });
+
+            // Restore selects
+            if (savedSelectedPos) expensePosSelect.value = savedSelectedPos;
+            if (savedFilterPos) filterPosSelect.value = savedFilterPos;
+
+            // 3. Render log table
+            renderTableWithFilters();
+        }
+
+        // Apply table list with filters
+        function renderTableWithFilters() {
+            const posFilter = document.getElementById('filterPos').value;
+            const startDate = document.getElementById('filterDateStart').value;
+            const endDate = document.getElementById('filterDateEnd').value;
+
+            let filtered = FinanceApp.state.expenses;
+
+            // Apply filters
+            if (posFilter !== 'all') {
+                filtered = filtered.filter(e => e.posId === posFilter);
+            }
+            if (startDate) {
+                filtered = filtered.filter(e => e.date >= startDate);
+            }
+            if (endDate) {
+                filtered = filtered.filter(e => e.date <= endDate);
+            }
+
+            // Sort by date descending
+            filtered.sort((a, b) => b.date.localeCompare(a.date));
+
+            const tableBody = document.getElementById('expenseTableBody');
+            tableBody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">Tidak menemukan transaksi belanja yang cocok.</td></tr>';
+            } else {
+                filtered.forEach(exp => {
+                    const pos = FinanceApp.state.pos.find(p => p.id === exp.posId);
+                    const posName = pos ? pos.name : 'Uncategorized';
+                    const posColor = pos ? pos.color : '#64748b';
+
+                    const hasReceipt = !!exp.receipt;
+                    const receiptBtn = hasReceipt 
+                        ? `<button class="btn-icon text-success" onclick="openReceiptModal('${exp.id}')" title="Lihat Struk">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                           </button>`
+                        : `<span style="color: var(--text-secondary); font-size: 12px;">-</span>`;
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="white-space: nowrap;">${formatDateText(exp.date)}</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="background-color: ${posColor}; width: 8px; height: 8px; border-radius: 50%;"></div>
+                                <span>${posName}</span>
+                            </div>
+                        </td>
+                        <td>${exp.description}</td>
+                        <td style="font-weight: 600;">${FinanceApp.formatRupiah(exp.amount)}</td>
+                        <td style="text-align: center;">${receiptBtn}</td>
+                        <td style="text-align: center;">
+                            <button class="btn-icon" onclick="editExpense('${exp.id}')" title="Edit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button class="btn-icon text-danger" onclick="deleteExpense('${exp.id}')" title="Hapus">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+        }
+
+        // Setup filter change listeners
+        function setupFilterListeners() {
+            document.getElementById('filterPos').addEventListener('change', renderTableWithFilters);
+            document.getElementById('filterDateStart').addEventListener('change', renderTableWithFilters);
+            document.getElementById('filterDateEnd').addEventListener('change', renderTableWithFilters);
+        }
+
+        // Setup receipt drag & drop uploader mechanics
+        function setupDragAndDrop() {
+            const dropArea = document.getElementById('dropArea');
+            const fileInput = document.getElementById('fileInput');
+            const receiptBase64 = document.getElementById('receiptBase64');
+            const receiptPreview = document.getElementById('receiptPreview');
+
+            // Click to trigger input
+            dropArea.addEventListener('click', () => fileInput.click());
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) handleImageFile(file);
+            });
+
+            // Drag and drop event handlers
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropArea.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropArea.classList.remove('dragover');
+                }, false);
+            });
+
+            dropArea.addEventListener('drop', (e) => {
+                const file = e.dataTransfer.files[0];
+                if (file) handleImageFile(file);
+            });
+        }
+
+        async function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Tolong unggah berkas berbentuk gambar (.jpg, .png, .webp).');
+                return;
+            }
+
+            try {
+                // Compress base64 conversion
+                const base64 = await FinanceApp.fileToBase64(file, 600, 0.7);
+                document.getElementById('receiptBase64').value = base64;
+                
+                // Show preview
+                const preview = document.getElementById('receiptPreview');
+                preview.style.display = 'inline-block';
+                preview.innerHTML = `
+                    <img src="${base64}" alt="Struk Preview">
+                    <button class="upload-preview-remove" type="button" onclick="removeUploadedReceipt()">&times;</button>
+                `;
+            } catch (error) {
+                console.error('File reading failed:', error);
+                alert('Gagal membaca berkas gambar.');
+            }
+        }
+
+        function removeUploadedReceipt() {
+            document.getElementById('receiptBase64').value = '';
+            document.getElementById('fileInput').value = '';
+            const preview = document.getElementById('receiptPreview');
+            preview.style.display = 'none';
+            preview.innerHTML = '';
+        }
+
+        // Setup Modal popup
+        function setupModal() {
+            const modal = document.getElementById('receiptModal');
+            const closeBtn = document.getElementById('closeModalBtn');
+            
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        }
+
+        function openReceiptModal(id) {
+            const exp = FinanceApp.state.expenses.find(x => x.id === id);
+            if (exp && exp.receipt) {
+                const modal = document.getElementById('receiptModal');
+                const modalImg = document.getElementById('modalReceiptImg');
+                modalImg.src = exp.receipt;
+                modal.classList.add('active');
+            }
+        }
+
+        // Edit expense
+        function editExpense(id) {
+            const exp = FinanceApp.state.expenses.find(x => x.id === id);
+            if (exp) {
+                document.getElementById('expenseId').value = exp.id;
+                document.getElementById('expenseDate').value = exp.date;
+                document.getElementById('expensePos').value = exp.posId;
+                document.getElementById('expenseAmount').value = exp.amount;
+                document.getElementById('expenseDesc').value = exp.description;
+                
+                if (exp.receipt) {
+                    document.getElementById('receiptBase64').value = exp.receipt;
+                    const preview = document.getElementById('receiptPreview');
+                    preview.style.display = 'inline-block';
+                    preview.innerHTML = `
+                        <img src="${exp.receipt}" alt="Struk Preview">
+                        <button class="upload-preview-remove" type="button" onclick="removeUploadedReceipt()">&times;</button>
+                    `;
+                } else {
+                    removeUploadedReceipt();
+                }
+
+                document.getElementById('formTitle').textContent = "✏️ Edit Transaksi Pengeluaran";
+                document.getElementById('submitExpenseBtn').textContent = "Update Transaksi";
+                document.getElementById('cancelEditBtn').style.display = "inline-block";
+            }
+        }
+
+        // Delete expense
+        function deleteExpense(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus catatan transaksi ini?")) {
+                FinanceApp.state.expenses = FinanceApp.state.expenses.filter(x => x.id !== id);
+                FinanceApp.saveData();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('expenseId').value = '';
+            document.getElementById('expenseForm').reset();
+            document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+            removeUploadedReceipt();
+            document.getElementById('formTitle').textContent = "📝 Catat Transaksi Pengeluaran";
+            document.getElementById('submitExpenseBtn').textContent = "Simpan Transaksi";
+            document.getElementById('cancelEditBtn').style.display = "none";
+        }
+
+        // Utility: Format Date nicely
+        function formatDateText(dateStr) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('id-ID', options);
+        }
+    </script>
+</body>
+</html>

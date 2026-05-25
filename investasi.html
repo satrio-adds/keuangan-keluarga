@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFinance - Portofolio Investasi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">SmartFinance</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item active"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Portofolio Investasi</h1>
+                <p>Catat kepemilikan aset investasi Anda dan simulasikan proyeksi masa depannya.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- INVESTMENT STATS -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-info);">
+                <div class="metric-header">
+                    <span>Total Nilai Portofolio</span>
+                </div>
+                <div class="metric-value text-info" id="totalInvestmentVal">Rp 0</div>
+                <div class="metric-sub">Kumulatif seluruh instrumen investasi</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-success);">
+                <div class="metric-header">
+                    <span>Aset Terbesar</span>
+                </div>
+                <div class="metric-value text-success" id="largestAssetTypeVal">None</div>
+                <div class="metric-sub" id="largestAssetSub">Kategori instrumen paling dominan</div>
+            </div>
+        </div>
+
+        <div class="dashboard-row" style="grid-template-columns: 1.2fr 1fr;">
+            
+            <!-- LEFT COLUMN: PORTFOLIO RECORDER -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <div class="card">
+                    <div class="card-title" id="formTitle">📈 Catat Aset Investasi Baru</div>
+                    <form id="investForm" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="hidden" id="investId">
+                        
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="investType">Kategori Instrumen</label>
+                                <select id="investType" required>
+                                    <option value="" disabled selected>-- Pilih Kategori --</option>
+                                    <option value="Saham">Saham (Stocks)</option>
+                                    <option value="Reksa Dana">Reksa Dana (Mutual Funds)</option>
+                                    <option value="Obligasi">Obligasi / SBN</option>
+                                    <option value="Emas">Emas Fisik / Digital</option>
+                                    <option value="Kripto">Aset Kripto (Crypto)</option>
+                                    <option value="Lainnya">Kategori Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1.2;">
+                                <label for="investName">Nama Produk / Aset</label>
+                                <input type="text" id="investName" placeholder="Contoh: BBRI, RDPU Syariah, Emas Antam" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1.2;">
+                                <label for="investAmount">Nominal Investasi (Rp)</label>
+                                <input type="number" id="investAmount" placeholder="Contoh: 1000000" min="0" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="investDate">Tanggal Pembelian</label>
+                                <input type="date" id="investDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="gap: 15px; margin-top: 10px;">
+                            <button type="submit" class="btn-primary" style="flex: 1;" id="submitInvestBtn">Simpan Aset</button>
+                            <button type="button" class="btn-secondary" style="display: none;" id="cancelEditBtn" onclick="resetForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PORTFOLIO TABLE LIST -->
+                <div class="card">
+                    <div class="card-title">💼 Daftar Aset Investasi Anda</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kategori</th>
+                                    <th>Nama Aset</th>
+                                    <th>Nominal</th>
+                                    <th>Tgl Beli</th>
+                                    <th style="width: 100px; text-align: center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="investTableBody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: FUTURE COMPOUND SIMULATOR -->
+            <div class="card" style="gap: 20px;">
+                <div class="card-title">🔮 Simulator Proyeksi Bunga Majemuk</div>
+                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+                    Uji potensi pertumbuhan aset masa depan Anda dengan efek penggandaan bunga (*compound interest*).
+                </p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; background-color: var(--bg-input); padding: 20px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color);">
+                    <div class="form-group">
+                        <label for="simInitial">Investasi Awal (Rp)</label>
+                        <input type="number" id="simInitial" value="5000000" min="0" oninput="calculateProjection()">
+                    </div>
+                    <div class="form-row" style="gap: 15px;">
+                        <div class="form-group" style="flex: 1.2;">
+                            <label for="simMonthly">Top-up Bulanan (Rp)</label>
+                            <input type="number" id="simMonthly" value="500000" min="0" oninput="calculateProjection()">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="simRate">Return per Tahun (%)</label>
+                            <input type="number" id="simRate" value="10" min="0" max="100" step="0.5" oninput="calculateProjection()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="simYears">Durasi Investasi (Tahun)</label>
+                        <input type="range" id="simYears" min="1" max="30" value="10" oninput="updateRangeText(this.value); calculateProjection();" style="accent-color: var(--accent-color);">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-top: 4px;">
+                            <span>1 Tahun</span>
+                            <span id="rangeValText" style="color: var(--accent-color);">10 Tahun</span>
+                            <span>30 Tahun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULATOR RESULT -->
+                <div style="background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(168,85,247,0.1)); border: 1px solid var(--border-color); padding: 20px; border-radius: var(--border-radius-md); display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">Total Akumulasi Hasil</span>
+                        <span class="badge badge-success">Proyeksi</span>
+                    </div>
+                    <div style="font-size: 26px; font-weight: 800; color: var(--text-primary);" id="projectionResultVal">Rp 0</div>
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 4px; border-top: 1px dashed var(--border-color); padding-top: 8px;">
+                        <span>Modal Disetor: <strong id="capitalDeposited">Rp 0</strong></span>
+                        <span>Estimasi Bunga: <strong id="interestEarned" class="text-success">Rp 0</strong></span>
+                    </div>
+                </div>
+
+                <!-- SIMULATOR CHART -->
+                <div style="height: 180px; width: 100%;">
+                    <canvas id="projectionChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let projectionChart = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('investDate').value = new Date().toISOString().split('T')[0];
+
+            renderInvestPage();
+            calculateProjection();
+
+            document.getElementById('investForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('investId').value;
+                const type = document.getElementById('investType').value;
+                const name = document.getElementById('investName').value;
+                const amount = Number(document.getElementById('investAmount').value);
+                const date = document.getElementById('investDate').value;
+
+                if (id) {
+                    // Update
+                    const invIdx = FinanceApp.state.investments.findIndex(x => x.id === id);
+                    if (invIdx > -1) {
+                        FinanceApp.state.investments[invIdx] = { id, type, name, amount, date };
+                    }
+                } else {
+                    // Create
+                    FinanceApp.state.investments.push({
+                        id: FinanceApp.generateId('inv'),
+                        type,
+                        name,
+                        amount,
+                        date
+                    });
+                }
+
+                FinanceApp.saveData();
+                resetForm();
+            });
+
+            window.addEventListener('financeDataChanged', () => {
+                renderInvestPage();
+            });
+        });
+
+        // Render lists and metrics
+        function renderInvestPage() {
+            const totals = FinanceApp.calculateTotals();
+            document.getElementById('totalInvestmentVal').textContent = FinanceApp.formatRupiah(totals.totalInvestments);
+
+            // Group by categories to find largest type
+            const groups = {};
+            FinanceApp.state.investments.forEach(inv => {
+                groups[inv.type] = (groups[inv.type] || 0) + Number(inv.amount);
+            });
+
+            let largestType = 'None';
+            let largestAmount = 0;
+            for (const type in groups) {
+                if (groups[type] > largestAmount) {
+                    largestAmount = groups[type];
+                    largestType = type;
+                }
+            }
+
+            document.getElementById('largestAssetTypeVal').textContent = largestType !== 'None' ? largestType : 'Belum Ada';
+            document.getElementById('largestAssetSub').textContent = largestType !== 'None' 
+                ? `Alokasi senilai ${FinanceApp.formatRupiah(largestAmount)}`
+                : 'Catat aset Anda di bawah ini.';
+
+            // Render table
+            const tableBody = document.getElementById('investTableBody');
+            tableBody.innerHTML = '';
+
+            if (FinanceApp.state.investments.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">Belum ada portofolio investasi terdaftar.</td></tr>';
+            } else {
+                FinanceApp.state.investments.forEach(inv => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge badge-info">${inv.type}</span></td>
+                        <td><strong>${inv.name}</strong></td>
+                        <td style="font-weight: 600;">${FinanceApp.formatRupiah(inv.amount)}</td>
+                        <td>${formatDateText(inv.date)}</td>
+                        <td style="text-align: center;">
+                            <button class="btn-icon" onclick="editInvest('${inv.id}')" title="Edit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button class="btn-icon text-danger" onclick="deleteInvest('${inv.id}')" title="Hapus">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+        }
+
+        // Edit Invest
+        function editInvest(id) {
+            const inv = FinanceApp.state.investments.find(x => x.id === id);
+            if (inv) {
+                document.getElementById('investId').value = inv.id;
+                document.getElementById('investType').value = inv.type;
+                document.getElementById('investName').value = inv.name;
+                document.getElementById('investAmount').value = inv.amount;
+                document.getElementById('investDate').value = inv.date;
+
+                document.getElementById('formTitle').textContent = "✏️ Edit Catatan Aset Investasi";
+                document.getElementById('submitInvestBtn').textContent = "Update Aset";
+                document.getElementById('cancelEditBtn').style.display = "inline-block";
+            }
+        }
+
+        // Delete Invest
+        function deleteInvest(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus catatan aset investasi ini?")) {
+                FinanceApp.state.investments = FinanceApp.state.investments.filter(x => x.id !== id);
+                FinanceApp.saveData();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('investId').value = '';
+            document.getElementById('investForm').reset();
+            document.getElementById('investDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('formTitle').textContent = "📈 Catat Aset Investasi Baru";
+            document.getElementById('submitInvestBtn').textContent = "Simpan Aset";
+            document.getElementById('cancelEditBtn').style.display = "none";
+        }
+
+        // Range text updater
+        function updateRangeText(val) {
+            document.getElementById('rangeValText').textContent = `${val} Tahun`;
+        }
+
+        // Future Value Formula: Compound Interest Calculation
+        function calculateProjection() {
+            const P = Number(document.getElementById('simInitial').value) || 0;
+            const PMT = Number(document.getElementById('simMonthly').value) || 0;
+            const annualRate = Number(document.getElementById('simRate').value) / 100 || 0;
+            const t = Number(document.getElementById('simYears').value) || 1;
+
+            const n = 12; // Compounded monthly
+            const r = annualRate;
+            
+            const labels = [];
+            const dataCapital = [];
+            const dataTotal = [];
+
+            let totalValue = P;
+            let totalDeposited = P;
+
+            // Monthly compounding loop
+            for (let year = 1; year <= t; year++) {
+                // Perform 12 months compounding
+                for (let m = 1; m <= 12; m++) {
+                    totalValue = totalValue * (1 + r/n) + PMT;
+                    totalDeposited += PMT;
+                }
+                
+                labels.push(`Th ${year}`);
+                dataCapital.push(Math.round(totalDeposited));
+                dataTotal.push(Math.round(totalValue));
+            }
+
+            const interestGained = totalValue - totalDeposited;
+
+            // Update UI
+            document.getElementById('projectionResultVal').textContent = FinanceApp.formatRupiah(totalValue);
+            document.getElementById('capitalDeposited').textContent = FinanceApp.formatRupiah(totalDeposited);
+            document.getElementById('interestEarned').textContent = FinanceApp.formatRupiah(interestGained);
+
+            // Render Projection Chart
+            updateProjectionChart(labels, dataCapital, dataTotal);
+        }
+
+        function updateProjectionChart(labels, capitalData, totalData) {
+            if (projectionChart) projectionChart.destroy();
+
+            const ctx = document.getElementById('projectionChart').getContext('2d');
+            const style = getComputedStyle(document.body);
+            const textMuted = style.getPropertyValue('--text-secondary').trim();
+
+            projectionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Aset Tumbuh',
+                            data: totalData,
+                            backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                            borderColor: '#8b5cf6',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Modal Disetor',
+                            data: capitalData,
+                            borderColor: '#64748b',
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textMuted, font: { family: 'Outfit', size: 9 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.03)' },
+                            ticks: {
+                                color: textMuted,
+                                font: { family: 'Outfit', size: 8 },
+                                callback: function(value) {
+                                    return value >= 1000000 ? (value / 1000000) + 'M' : value >= 1000 ? (value / 1000) + 'k' : value;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Utility date formatter
+        function formatDateText(dateStr) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('id-ID', options);
+        }
+    </script>
+</body>
+</html>

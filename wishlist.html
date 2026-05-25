@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFinance - Wishlist Impian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+    <!-- SIDEBAR NAV -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-icon">🔮</span>
+            <span class="sidebar-logo-text">SmartFinance</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                Dashboard
+            </a></li>
+            <li class="sidebar-item"><a href="pos.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                Pembagian Pos
+            </a></li>
+            <li class="sidebar-item"><a href="pengeluaran.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M3.75 20.25h16.5M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" /></svg>
+                Log Pengeluaran
+            </a></li>
+            <li class="sidebar-item"><a href="investasi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
+                Investasi
+            </a></li>
+            <li class="sidebar-item"><a href="tabungan.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75" /></svg>
+                Tabungan / Saving
+            </a></li>
+            <li class="sidebar-item active"><a href="wishlist.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                Wishlist
+            </a></li>
+            <li class="sidebar-item"><a href="hutang.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182.879-.659 2.273-.659 3.152 0 .232.174.451.374.651.6" /></svg>
+                Hutang & Cicilan
+            </a></li>
+            <li class="sidebar-item"><a href="koneksi.html">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" /></svg>
+                Sync Sheets
+            </a></li>
+        </ul>
+        
+        <div class="theme-switcher-container">
+            <h4 class="theme-switcher-title">Pilih Tema</h4>
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="theme-dark" title="Dark Mode">
+                    <span>🌑</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Dark</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-light" title="Light Mode">
+                    <span>☀️</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Light</span>
+                </button>
+                <button class="theme-btn" data-theme="theme-lilac" title="Lilac Pastel">
+                    <span>🌸</span>
+                    <span style="font-size: 10px; margin-top: 2px;">Lilac</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="main-header">
+            <div class="header-title-area">
+                <h1>Daftar Keinginan (Wishlist)</h1>
+                <p>Pantau barang impian Anda dan hitung kesiapan finansial berdasarkan tabungan aktif.</p>
+            </div>
+            <div class="header-actions">
+                <span class="sync-status" id="globalSyncStatus">Loading sync...</span>
+                <button class="btn-sync" id="globalSyncBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                    Sync to Cloud
+                </button>
+            </div>
+        </div>
+
+        <!-- STATS CARD -->
+        <div class="metrics-grid">
+            <div class="card-metric" style="--card-accent: var(--accent-saving);">
+                <div class="metric-header">
+                    <span>Nilai Wishlist Belum Terbeli</span>
+                </div>
+                <div class="metric-value text-warning" id="totalWishlistVal">Rp 0</div>
+                <div class="metric-sub">Total nominal barang impian aktif</div>
+            </div>
+            <div class="card-metric" style="--card-accent: var(--accent-success);">
+                <div class="metric-header">
+                    <span>Wishlist Terbeli</span>
+                </div>
+                <div class="metric-value text-success" id="purchasedCountVal">0 Barang</div>
+                <div class="metric-sub" id="purchasedWorthSub">Telah sukses dicapai</div>
+            </div>
+        </div>
+
+        <div class="dashboard-row" style="grid-template-columns: 1fr 1.8fr;">
+            
+            <!-- LEFT COLUMN: ADD WISHLIST FORM -->
+            <div class="card">
+                <div class="card-title" id="formTitle">🎁 Tambah Barang Impian Baru</div>
+                <form id="wishForm" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="hidden" id="wishId">
+                    
+                    <div class="form-group">
+                        <label for="wishName">Nama Barang Impian</label>
+                        <input type="text" id="wishName" placeholder="Contoh: iPad Air, Sepatu Lari Nike" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1.2;">
+                            <label for="wishPrice">Harga Barang (Rp)</label>
+                            <input type="number" id="wishPrice" placeholder="Contoh: 1800000" min="0" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="wishPriority">Skala Prioritas</label>
+                            <select id="wishPriority" required>
+                                <option value="High" selected>High (Penting)</option>
+                                <option value="Medium">Medium (Sedang)</option>
+                                <option value="Low">Low (Bisa Ditunda)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishLink">Link Pembelian Toko Online</label>
+                        <input type="url" id="wishLink" placeholder="Contoh: https://tokopedia.com/...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishSavingId">Hubungkan ke Pos Tabungan Khusus</label>
+                        <select id="wishSavingId">
+                            <option value="">-- Tanpa Tabungan Khusus (Gunakan Sisa Budget) --</option>
+                            <!-- Loaded dynamically -->
+                        </select>
+                        <span style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">
+                            Menghubungkan ke pos tabungan akan mengaktifkan *Smart Progress Tracker* kelayakan beli.
+                        </span>
+                    </div>
+
+                    <div class="form-row" style="gap: 15px; margin-top: 10px;">
+                        <button type="submit" class="btn-primary" style="flex: 1;" id="submitWishBtn">Simpan Keinginan</button>
+                        <button type="button" class="btn-secondary" style="display: none;" id="cancelEditBtn" onclick="resetForm()">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT COLUMN: TABLE LIST OF WISHES -->
+            <div class="card">
+                <div class="card-title">📋 Daftar Keinginan & Smart Progress Tracker</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prioritas</th>
+                                <th>Nama Barang</th>
+                                <th>Harga</th>
+                                <th>Sumber Tabungan</th>
+                                <th>Smart Progress</th>
+                                <th style="width: 130px; text-align: center;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wishTableBody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWishlistPage();
+
+            // Submit Wish Form
+            document.getElementById('wishForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('wishId').value;
+                const name = document.getElementById('wishName').value;
+                const price = Number(document.getElementById('wishPrice').value);
+                const priority = document.getElementById('wishPriority').value;
+                const link = document.getElementById('wishLink').value || '';
+                const savingId = document.getElementById('wishSavingId').value || '';
+
+                if (id) {
+                    // Update
+                    const wishIdx = FinanceApp.state.wishlist.findIndex(x => x.id === id);
+                    if (wishIdx > -1) {
+                        const original = FinanceApp.state.wishlist[wishIdx];
+                        FinanceApp.state.wishlist[wishIdx] = { 
+                            ...original, 
+                            name, 
+                            price, 
+                            priority, 
+                            link, 
+                            savingId 
+                        };
+                    }
+                } else {
+                    // Create
+                    FinanceApp.state.wishlist.push({
+                        id: FinanceApp.generateId('wish'),
+                        name,
+                        price,
+                        priority,
+                        link,
+                        purchased: false,
+                        savingId
+                    });
+                }
+
+                FinanceApp.saveData();
+                resetForm();
+            });
+
+            window.addEventListener('financeDataChanged', () => {
+                renderWishlistPage();
+            });
+        });
+
+        // Main render
+        function renderWishlistPage() {
+            const activeWish = FinanceApp.state.wishlist.filter(w => !w.purchased);
+            const purchasedWish = FinanceApp.state.wishlist.filter(w => w.purchased);
+
+            const totalActiveWorth = activeWish.reduce((sum, w) => sum + Number(w.price), 0);
+            const totalPurchasedWorth = purchasedWish.reduce((sum, w) => sum + Number(w.price), 0);
+
+            document.getElementById('totalWishlistVal').textContent = FinanceApp.formatRupiah(totalActiveWorth);
+            document.getElementById('purchasedCountVal').textContent = `${purchasedWish.length} Barang`;
+            document.getElementById('purchasedWorthSub').textContent = `Senilai ${FinanceApp.formatRupiah(totalPurchasedWorth)}`;
+
+            // Populate saving options
+            const savingSelect = document.getElementById('wishSavingId');
+            const savedSelectedVal = savingSelect.value;
+            savingSelect.innerHTML = '<option value="">-- Tanpa Tabungan Khusus (Gunakan Sisa Budget) --</option>';
+            FinanceApp.state.savings.forEach(sav => {
+                savingSelect.innerHTML += `<option value="${sav.id}">${sav.name} (${FinanceApp.formatRupiah(sav.current)})</option>`;
+            });
+            if (savedSelectedVal) savingSelect.value = savedSelectedVal;
+
+            // Render table body
+            const tableBody = document.getElementById('wishTableBody');
+            tableBody.innerHTML = '';
+
+            if (FinanceApp.state.wishlist.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">Belum ada barang impian terdaftar. Masukkan satu di kiri!</td></tr>';
+            } else {
+                // Sort purchased items to the bottom, and high priority to the top
+                const sortedList = [...FinanceApp.state.wishlist].sort((a, b) => {
+                    if (a.purchased !== b.purchased) return a.purchased ? 1 : -1;
+                    const priorityWeight = { 'High': 3, 'Medium': 2, 'Low': 1 };
+                    return priorityWeight[b.priority] - priorityWeight[a.priority];
+                });
+
+                sortedList.forEach(wish => {
+                    const isPurchased = wish.purchased;
+                    
+                    // Priority Badge
+                    let pBadge = 'badge-success';
+                    if (wish.priority === 'High') pBadge = 'badge-danger';
+                    if (wish.priority === 'Medium') pBadge = 'badge-warning';
+
+                    // Savings Link
+                    let sourceText = 'Sisa Budget';
+                    let progressPercent = 0;
+                    
+                    if (wish.savingId) {
+                        const connectedSaving = FinanceApp.state.savings.find(s => s.id === wish.savingId);
+                        if (connectedSaving) {
+                            sourceText = connectedSaving.name;
+                            progressPercent = Math.min(Math.round((connectedSaving.current / wish.price) * 100), 100);
+                        } else {
+                            sourceText = 'Tabungan Terhapus';
+                        }
+                    } else {
+                        // Calculate based on remaining cash after expenses
+                        const totals = FinanceApp.calculateTotals();
+                        progressPercent = totals.remainingCash > 0 ? Math.min(Math.round((totals.remainingCash / wish.price) * 100), 100) : 0;
+                    }
+
+                    // Done/Buy Button
+                    let buyButton = '';
+                    if (isPurchased) {
+                        buyButton = `<span class="text-success" style="font-weight: 700; font-size: 13px;">✔ Dibeli</span>`;
+                    } else {
+                        const canBuy = progressPercent === 100;
+                        buyButton = `
+                            <button class="btn-icon text-success" onclick="buyWish('${wish.id}')" title="Tandai Sudah Terbeli" style="${canBuy ? 'background-color: rgba(16, 185, 129, 0.15); padding: 6px; border-radius: 50%; border: 1px solid var(--accent-success);' : ''}">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                            </button>
+                        `;
+                    }
+
+                    const tr = document.createElement('tr');
+                    if (isPurchased) tr.style.opacity = 0.5;
+
+                    tr.innerHTML = `
+                        <td><span class="badge ${isPurchased ? 'badge-info' : pBadge}">${isPurchased ? 'Archived' : wish.priority}</span></td>
+                        <td>
+                            <div style="display: flex; flex-direction: column;">
+                                <strong style="${isPurchased ? 'text-decoration: line-through;' : ''}">${wish.name}</strong>
+                                ${wish.link ? `<a href="${wish.link}" target="_blank" style="font-size: 11px; color: var(--accent-color); text-decoration: none;">Lihat Toko ↗</a>` : ''}
+                            </div>
+                        </td>
+                        <td style="font-weight: 600;">${FinanceApp.formatRupiah(wish.price)}</td>
+                        <td style="font-size: 12px; color: var(--text-secondary);">${sourceText}</td>
+                        <td>
+                            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 100px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 10px;">
+                                    <span>${progressPercent}%</span>
+                                    ${progressPercent === 100 && !isPurchased ? '<span style="color: var(--accent-success); font-weight: bold; animation: pulse 1s infinite;">Dana Siap!</span>' : ''}
+                                </div>
+                                <div class="progress-bar-track" style="height: 5px;">
+                                    <div class="progress-bar-fill" style="width: ${progressPercent}%; background: ${progressPercent === 100 ? 'var(--accent-success)' : 'var(--accent-color)'}"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">
+                            ${buyButton}
+                            ${!isPurchased ? `
+                            <button class="btn-icon" onclick="editWish('${wish.id}')" title="Edit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>` : ''}
+                            <button class="btn-icon text-danger" onclick="deleteWish('${wish.id}')" title="Hapus">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+        }
+
+        // Edit Wish
+        function editWish(id) {
+            const wish = FinanceApp.state.wishlist.find(x => x.id === id);
+            if (wish) {
+                document.getElementById('wishId').value = wish.id;
+                document.getElementById('wishName').value = wish.name;
+                document.getElementById('wishPrice').value = wish.price;
+                document.getElementById('wishPriority').value = wish.priority;
+                document.getElementById('wishLink').value = wish.link;
+                document.getElementById('wishSavingId').value = wish.savingId;
+
+                document.getElementById('formTitle').textContent = "✏️ Edit Barang Impian";
+                document.getElementById('submitWishBtn').textContent = "Update Keinginan";
+                document.getElementById('cancelEditBtn').style.display = "inline-block";
+            }
+        }
+
+        // Buy Wish
+        function buyWish(id) {
+            const wishIdx = FinanceApp.state.wishlist.findIndex(x => x.id === id);
+            if (wishIdx > -1) {
+                const wish = FinanceApp.state.wishlist[wishIdx];
+                if (confirm(`Apakah Anda yakin ingin menandai barang "${wish.name}" ini sebagai sudah terbeli? Saldo tabungan/pos terkait Anda akan dipotong senilai harga barang.`)) {
+                    
+                    // Deduct from savings if linked
+                    if (wish.savingId) {
+                        const connectedSaving = FinanceApp.state.savings.find(s => s.id === wish.savingId);
+                        if (connectedSaving) {
+                            if (connectedSaving.current >= wish.price) {
+                                connectedSaving.current -= wish.price;
+                            } else {
+                                alert(`Dana di tabungan "${connectedSaving.name}" tidak mencukupi, sisa saldo tabungan akan didebit menjadi nol.`);
+                                connectedSaving.current = 0;
+                            }
+                        }
+                    }
+
+                    // Create log in expenses so it goes to records
+                    FinanceApp.state.expenses.push({
+                        id: FinanceApp.generateId('exp'),
+                        date: new Date().toISOString().split('T')[0],
+                        posId: FinanceApp.state.pos.length > 0 ? FinanceApp.state.pos[FinanceApp.state.pos.length-1].id : '',
+                        amount: wish.price,
+                        description: `Pembelian Wishlist: ${wish.name}`,
+                        receipt: null
+                    });
+
+                    wish.purchased = true;
+                    FinanceApp.saveData();
+                }
+            }
+        }
+
+        // Delete Wish
+        function deleteWish(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus barang impian ini dari wishlist Anda?")) {
+                FinanceApp.state.wishlist = FinanceApp.state.wishlist.filter(x => x.id !== id);
+                FinanceApp.saveData();
+            }
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('wishId').value = '';
+            document.getElementById('wishForm').reset();
+            document.getElementById('formTitle').textContent = "🎁 Tambah Barang Impian Baru";
+            document.getElementById('submitWishBtn').textContent = "Simpan Keinginan";
+            document.getElementById('cancelEditBtn').style.display = "none";
+        }
+    </script>
+</body>
+</html>
