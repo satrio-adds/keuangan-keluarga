@@ -165,6 +165,7 @@ body {
     font-size: 28px;
     background: linear-gradient(135deg, var(--accent-color), var(--accent-saving));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     font-weight: 800;
 }
@@ -342,11 +343,97 @@ body {
 
 .sync-status {
     font-size: 12px;
+    font-weight: 500;
     color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--border-radius-full);
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-fast);
 }
 
 .sync-status.synced {
     color: var(--accent-success);
+    border-color: rgba(16, 185, 129, 0.3);
+    background-color: rgba(16, 185, 129, 0.08);
+}
+
+.sync-status.syncing {
+    color: var(--accent-warning);
+    border-color: rgba(245, 158, 11, 0.3);
+    background-color: rgba(245, 158, 11, 0.08);
+    animation: pulseSync 1.5s ease-in-out infinite;
+}
+
+.sync-status.error {
+    color: var(--accent-danger);
+    border-color: rgba(244, 63, 94, 0.3);
+    background-color: rgba(244, 63, 94, 0.08);
+}
+
+.sync-status.offline {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+@keyframes pulseSync {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.98); }
+}
+
+.mobile-live-badge {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.mobile-live-badge.synced {
+    background-color: var(--accent-success);
+    box-shadow: 0 0 8px var(--accent-success);
+}
+
+.mobile-live-badge.syncing {
+    background-color: var(--accent-warning);
+    box-shadow: 0 0 8px var(--accent-warning);
+    animation: pulseSync 1s infinite;
+}
+
+.mobile-live-badge.error {
+    background-color: var(--accent-danger);
+}
+
+.mobile-live-badge.offline {
+    background-color: var(--text-secondary);
+}
+
+/* MODAL BACKDROP & CARD */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes modalSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ==========================================================================
@@ -893,4 +980,86 @@ tr:hover td {
 .btn-copy:hover {
     color: var(--text-primary);
     background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS AND DRAWERS
+   ========================================================================== */
+.mobile-header-bar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 90;
+    backdrop-filter: var(--glass-effect);
+}
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 95;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+.sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    /* Only apply mobile responsive layout if desktop view mode is NOT forced */
+    body:not(.mode-desktop-forced) .mobile-header-bar {
+        display: flex;
+    }
+    body:not(.mode-desktop-forced) .sidebar-overlay {
+        display: block;
+    }
+    body:not(.mode-desktop-forced) .sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--transition-normal);
+        z-index: 100;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+    }
+    body:not(.mode-desktop-forced) .sidebar.open {
+        transform: translateX(0);
+    }
+    body:not(.mode-desktop-forced) .main-content {
+        margin-left: 0;
+        padding: 20px;
+        padding-top: 80px; /* offset for top header bar */
+    }
+    body:not(.mode-desktop-forced) .dashboard-row {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+    body:not(.mode-desktop-forced) .metrics-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+    body:not(.mode-desktop-forced) .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    body:not(.mode-desktop-forced) .main-header .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    body:not(.mode-desktop-forced) .form-row {
+        flex-direction: column !important;
+        gap: 15px;
+    }
 }
